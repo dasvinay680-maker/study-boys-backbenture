@@ -1,0 +1,273 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Minimal educational preferences for a Student AI learner (no sensitive PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "studentClass": {
+          "type": "string",
+          "maxLength": 16,
+          "enum": ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5", "Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12"]
+        },
+        "board": {
+          "type": "string",
+          "maxLength": 32,
+          "enum": ["CBSE", "State Board", "ICSE"]
+        },
+        "answerLanguage": {
+          "type": "string",
+          "maxLength": 16,
+          "enum": ["English", "Hindi", "Hinglish"]
+        },
+        "uiLanguage": {
+          "type": "string",
+          "maxLength": 8,
+          "enum": ["en", "hi"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "studentClass", "board", "answerLanguage", "uiLanguage", "createdAt", "updatedAt"]
+    },
+    "SavedNote": {
+      "title": "SavedNote",
+      "description": "AI-generated chapter notes or saved study explanation in the student library.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 180 },
+        "subject": { "type": "string", "maxLength": 64 },
+        "chapter": { "type": "string", "maxLength": 120 },
+        "studentClass": { "type": "string", "maxLength": 16 },
+        "language": { "type": "string", "maxLength": 16 },
+        "sourceModule": { "type": "string", "maxLength": 40 },
+        "content": { "type": "string", "maxLength": 25000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subject", "chapter", "studentClass", "language", "sourceModule", "content", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed AI Quiz Generator attempt with score and weak topics.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 64 },
+        "chapter": { "type": "string", "maxLength": 120 },
+        "difficulty": { "type": "string", "maxLength": 16, "enum": ["Easy", "Medium", "Hard"] },
+        "questionType": { "type": "string", "maxLength": 32 },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "percentage": { "type": "integer" },
+        "weakTopics": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "chapter", "difficulty", "questionType", "score", "total", "percentage", "weakTopics", "createdAt"]
+    },
+    "StudyPlanTask": {
+      "title": "StudyPlanTask",
+      "description": "Chapter study goal or upcoming exam task in Smart Study Planner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 64 },
+        "chapter": { "type": "string", "maxLength": 140 },
+        "goal": { "type": "string", "maxLength": 240 },
+        "examDate": { "type": "string", "maxLength": 32 },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "chapter", "goal", "examDate", "completed", "createdAt", "updatedAt"]
+    },
+    "FlashcardDeck": {
+      "title": "FlashcardDeck",
+      "description": "Flashcard deck with mastery tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "subject": { "type": "string", "maxLength": 64 },
+        "totalCards": { "type": "integer" },
+        "masteredCount": { "type": "integer" },
+        "cards": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subject", "totalCards", "masteredCount", "cards", "createdAt", "updatedAt"]
+    },
+    "StudyActivity": {
+      "title": "StudyActivity",
+      "description": "Real study activity timeline event.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "module": { "type": "string", "maxLength": 48 },
+        "subject": { "type": "string", "maxLength": 64 },
+        "summary": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "module", "subject", "summary", "createdAt"]
+    },
+    "UserGroupMembership": {
+      "title": "UserGroupMembership",
+      "description": "Private index of Study Groups joined by a student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupName": { "type": "string", "maxLength": 80 },
+        "studentClass": {
+          "type": "string",
+          "maxLength": 16,
+          "enum": ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5", "Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12"]
+        },
+        "inviteCode": { "type": "string", "maxLength": 6, "pattern": "^[A-Z0-9]{6}$" },
+        "role": { "type": "string", "maxLength": 16, "enum": ["creator", "member"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "groupId", "groupName", "studentClass", "inviteCode", "role", "joinedAt"]
+    },
+    "StudyGroup": {
+      "title": "StudyGroup",
+      "description": "Collaborative classmate Study Group metadata (members stored in subcollection).",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "studentClass": {
+          "type": "string",
+          "maxLength": 16,
+          "enum": ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5", "Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12"]
+        },
+        "inviteCode": { "type": "string", "maxLength": 6, "pattern": "^[A-Z0-9]{6}$" },
+        "creatorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "name", "studentClass", "inviteCode", "creatorId", "creatorName", "createdAt", "updatedAt"]
+    },
+    "GroupInvite": {
+      "title": "GroupInvite",
+      "description": "Single-document 6-character invite code lookup for joining a Study Group.",
+      "type": "object",
+      "properties": {
+        "inviteCode": { "type": "string", "maxLength": 6, "pattern": "^[A-Z0-9]{6}$" },
+        "groupId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupName": { "type": "string", "maxLength": 80 },
+        "studentClass": {
+          "type": "string",
+          "maxLength": 16,
+          "enum": ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5", "Class 6", "Class 7", "Class 8", "Class 9", "Class 10", "Class 11", "Class 12"]
+        },
+        "creatorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteCode", "groupId", "groupName", "studentClass", "creatorId", "createdAt"]
+    },
+    "StudyGroupMember": {
+      "title": "StudyGroupMember",
+      "description": "Membership record inside a Study Group.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "maxLength": 16, "enum": ["creator", "member"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "uid", "displayName", "role", "joinedAt"]
+    },
+    "StudyGroupPost": {
+      "title": "StudyGroupPost",
+      "description": "Daily school update, Q&A, homework, or compressed notebook photo in a Study Group archive.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "subject": { "type": "string", "maxLength": 64 },
+        "chapter": { "type": "string", "maxLength": 140 },
+        "entryType": {
+          "type": "string",
+          "maxLength": 32,
+          "enum": ["Classwork Notes", "Question-Answer", "Homework", "Board/Notebook Photo", "Important for Exam"]
+        },
+        "title": { "type": "string", "maxLength": 180 },
+        "content": { "type": "string", "maxLength": 15000 },
+        "photoDataUrl": { "type": "string", "maxLength": 210000 },
+        "isExamImportant": { "type": "boolean" },
+        "starCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "groupId",
+        "authorId",
+        "authorName",
+        "date",
+        "subject",
+        "chapter",
+        "entryType",
+        "title",
+        "content",
+        "photoDataUrl",
+        "isExamImportant",
+        "starCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Authenticated student profile and learning preferences."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/SavedNote" },
+      "description": "Saved notes and study explanations belonging to the student."
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Completed quiz attempts and scores for progress tracking."
+    },
+    "/users/{userId}/planner/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyPlanTask" },
+      "description": "Smart Study Planner goals and exam schedule items."
+    },
+    "/users/{userId}/flashcards/{deckId}": {
+      "schema": { "$ref": "#/entities/FlashcardDeck" },
+      "description": "AI-generated flashcard decks and mastery counts."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/StudyActivity" },
+      "description": "Chronological timeline of real student study actions."
+    },
+    "/users/{userId}/groupMemberships/{groupId}": {
+      "schema": { "$ref": "#/entities/UserGroupMembership" },
+      "description": "Private index of Study Groups joined by the student."
+    },
+    "/groupInvites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/GroupInvite" },
+      "description": "Single-doc invite code lookup so classmates can join via 6-char code without listing all groups."
+    },
+    "/studyGroups/{groupId}": {
+      "schema": { "$ref": "#/entities/StudyGroup" },
+      "description": "Collaborative Study Group metadata."
+    },
+    "/studyGroups/{groupId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/StudyGroupMember" },
+      "description": "Study Group member subcollection used as Master Gate."
+    },
+    "/studyGroups/{groupId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/StudyGroupPost" },
+      "description": "Year-round daily school updates, Q&As, homework, and compressed photos."
+    }
+  }
+}

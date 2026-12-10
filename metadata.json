@@ -1,0 +1,6 @@
+{
+  "name": "Student AI",
+  "description": "Learn Smarter. Understand Better. Personal AI learning companion for Indian students from Class 1 to Class 12 (CBSE & State Boards) in English, Hindi, and Hinglish.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

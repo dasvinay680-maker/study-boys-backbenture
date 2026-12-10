@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, #E8F1FF 0%, #F4F8FF 220px, #FFFFFF 100%);
+    min-height: 100%;
+    color: #0C1A3E;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.student-card-shadow {
+  box-shadow: 0 10px 30px -8px rgba(30, 98, 255, 0.12), 0 2px 8px -2px rgba(12, 26, 62, 0.05);
+}
+
+.student-hero-shadow {
+  box-shadow: 0 18px 38px -12px rgba(0, 68, 229, 0.36);
+}
+
+.student-nav-shadow {
+  box-shadow: 0 -6px 24px -6px rgba(12, 26, 62, 0.08);
+}
+
+/* 3D Flashcard Flip */
+.flashcard-perspective {
+  perspective: 1200px;
+}
+
+.flashcard-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* Markdown prose polish inside AI responses */
+.student-prose h1,
+.student-prose h2,
+.student-prose h3 {
+  font-weight: 700;
+  color: #0C1A3E;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.student-prose h3 {
+  font-size: 1rem;
+}
+
+.student-prose p {
+  margin-bottom: 0.65rem;
+  line-height: 1.65;
+}
+
+.student-prose ul,
+.student-prose ol {
+  margin-left: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.student-prose ul {
+  list-style-type: disc;
+}
+
+.student-prose ol {
+  list-style-type: decimal;
+}
+
+.student-prose li {
+  margin-bottom: 0.3rem;
+  line-height: 1.6;
+}
+
+.student-prose strong {
+  color: #0C1A3E;
+  font-weight: 700;
+}
+
+.student-prose code {
+  font-family: var(--font-mono);
+  background: #EFF5FF;
+  color: #0044E5;
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  font-size: 0.875em;
+}
+
+.student-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+
+.student-prose th,
+.student-prose td {
+  border: 1px solid #DBE7FF;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.student-prose th {
+  background: #F4F8FF;
+  font-weight: 700;
+}
+
+/* Subtle hide-scrollbar for horizontal Explore More strip on compact phones */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Gemini Live Voice Orb & Waveform Animations (GPU-friendly for Android devices) */
+@keyframes voiceOrbFloat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes voiceOrbSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes voiceRingPulse {
+  0% { transform: scale(0.92); opacity: 0.65; }
+  70% { transform: scale(1.32); opacity: 0; }
+  100% { transform: scale(1.32); opacity: 0; }
+}
+
+@keyframes voiceWaveBar {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+.voice-orb-float {
+  animation: voiceOrbFloat 3.2s ease-in-out infinite;
+}
+
+.voice-orb-spin {
+  animation: voiceOrbSpin 9s linear infinite;
+}
+
+.voice-orb-spin-fast {
+  animation: voiceOrbSpin 2.8s linear infinite;
+}
+
+.voice-ring-pulse {
+  animation: voiceRingPulse 2.1s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+.voice-wave-bar {
+  transform-origin: center;
+  animation: voiceWaveBar 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-inner,
+  .voice-orb-float,
+  .voice-orb-spin,
+  .voice-orb-spin-fast,
+  .voice-ring-pulse,
+  .voice-wave-bar {
+    transition: none;
+    animation: none;
+  }
+}
